@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Freelancer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+            color: #E0E0E0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        .section-padding {
+            padding: 80px 0;
+        }
+        .btn {
+            @apply px-6 py-3 rounded-full font-semibold transition-all duration-300;
+        }
+        .btn-primary {
+            @apply bg-red-800 hover:bg-red-900 text-white shadow-lg;
+        }
+        .card {
+            @apply bg-neutral-800 rounded-2xl shadow-lg p-6 flex flex-col items-center text-center transition-transform duration-300 transform hover:scale-105;
+        }
+        .input-field {
+            @apply w-full p-3 rounded-lg bg-neutral-700 border border-neutral-600 placeholder-neutral-400 text-white focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all;
+        }
+        .nav-link {
+            @apply text-white hover:text-red-400 transition-colors duration-300 px-3 py-2 rounded-lg;
+        }
+        .modal {
+            @apply fixed inset-0 bg-black bg-opacity-70 flex justify-center items-center z-50 transition-opacity duration-300 opacity-0 pointer-events-none;
+        }
+        .modal.show {
+            @apply opacity-100 pointer-events-auto;
+        }
+        .modal-content {
+            @apply bg-neutral-800 p-8 rounded-lg max-w-sm w-full text-center;
+        }
+        .portfolio-card {
+            @apply bg-neutral-800 rounded-2xl shadow-lg p-4 flex flex-col items-center transition-transform duration-300 transform hover:scale-105;
+        }
+        .portfolio-card img {
+            @apply rounded-lg mb-4;
+        }
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #555;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #888;
+        }
+    </style>
+</head>
+<body class="bg-neutral-900 text-neutral-200">
+
+    <!-- Header & Navigation -->
+    <header class="bg-neutral-950/80 backdrop-blur-sm sticky top-0 z-40 shadow-xl">
+        <nav class="container flex items-center justify-between py-4">
+            <a href="#home" class="text-2xl font-bold text-red-400">Dr. Freelancer</a>
+            <div class="hidden md:flex space-x-4">
+                <a href="#about" class="nav-link">About Me</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#testimonials" class="nav-link">Testimonials</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuButton" class="md:hidden text-white focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-4 6h4" />
+                </svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden bg-neutral-950 pb-4 hidden">
+            <a href="#about" class="block nav-link">About Me</a>
+            <a href="#services" class="block nav-link">Services</a>
+            <a href="#testimonials" class="block nav-link">Testimonials</a>
+            <a href="#contact" class="block nav-link">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home/Hero Section -->
+        <section id="home" class="section-padding bg-gradient-to-br from-red-950 to-neutral-900 text-white rounded-b-3xl">
+            <div class="container text-center py-20">
+                <h2 class="text-4xl sm:text-5xl lg:text-5xl font-extrabold mb-4 leading-tight">Your Success Partner in the Digital World.</h2>
+                <p class="text-lg sm:text-lg mb-8 max-w-3xl mx-auto opacity-90">I craft compelling content, optimize your presence, and manage your projects with precision and care.</p>
+                <a href="#services" class="btn btn-primary text-xl px-8 py-4">Explore My Services</a>
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about" class="section-padding bg-neutral-900">
+            <div class="container">
+                <h2 class="text-2xl sm:text-3xl font-bold text-center mb-12 text-red-400">About Me</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="md:w-1/3">
+                        <!-- Please replace this image with your own professional photo. -->
+                        <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=2070&auto=format&fit=crop" alt="Dr. Freelancer Profile" class="w-full h-auto rounded-full object-cover shadow-2xl border-4 border-red-500">
+                    </div>
+                    <div class="md:w-2/3 text-base space-y-4 text-justify">
+                        <p>Hi there! I'm Dr. Freelancer, a dedicated and multi-talented professional on a mission to empower your business. I believe that every great project starts with a clear vision and a passionate professional who can bring it to life. My journey into the world of freelancing was born out of a desire to help people like you navigate the complexities of content, design, and project management with ease.</p>
+                        <p>With a background in creative strategy and meticulous organization, I specialize in bridging the gap between your ideas and tangible results. I don't just complete tasks; I collaborate to find the most effective solutions that align with your goals. From crafting an engaging article to managing a complex project from start to finish, my goal is always to deliver with authenticity and excellence. Let's build something amazing together!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="section-padding bg-neutral-800">
+            <div class="container">
+                <h2 class="text-2xl sm:text-3xl font-bold text-center mb-12 text-red-400">Services Provided</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Service Card: Content Writing -->
+                    <div class="card">
+                        <span class="text-5xl mb-4">✍️</span>
+                        <h3 class="text-xl font-bold mb-2">Content Writing</h3>
+                        <p class="text-sm text-neutral-400">Engaging articles, blog posts, and website copy that tells your story and captivates your audience.</p>
+                    </div>
+                    <!-- Service Card: SEO Writing -->
+                    <div class="card">
+                        <span class="text-5xl mb-4">🔍</span>
+                        <h3 class="text-xl font-bold mb-2">SEO Writing</h3>
+                        <p class="text-sm text-neutral-400">Content optimized for search engines to boost your online visibility and drive organic traffic.</p>
+                    </div>
+                    <!-- Service Card: Virtual Assistant -->
+                    <div class="card">
+                        <span class="text-5xl mb-4">🧑‍💻</span>
+                        <h3 class="text-xl font-bold mb-2">Virtual Assistant</h3>
+                        <p class="text-sm text-neutral-400">Providing administrative support to free up your time for what matters most.</p>
+                    </div>
+                    <!-- Service Card: Graphic Designing -->
+                    <div class="card">
+                        <span class="text-5xl mb-4">🎨</span>
+                        <h3 class="text-xl font-bold mb-2">Graphic Designing</h3>
+                        <p class="text-sm text-neutral-400">Stunning visuals for social media, websites, and marketing materials that make an impact.</p>
+                    </div>
+                    <!-- Service Card: Project Management -->
+                    <div class="card">
+                        <span class="text-5xl mb-4">📊</span>
+                        <h3 class="text-xl font-bold mb-2">Project Management</h3>
+                        <p class="text-sm text-neutral-400">Organized and efficient management to ensure your projects are completed on time and within budget.</p>
+                    </div>
+                    <!-- Service Card: Data Entry -->
+                    <div class="card">
+                        <span class="text-5xl mb-4">⌨️</span>
+                        <h3 class="text-xl font-bold mb-2">Data Entry</h3>
+                        <p class="text-sm text-neutral-400">Accurate and meticulous data handling to keep your records pristine and organized.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="section-padding bg-neutral-800">
+            <div class="container">
+                <h2 class="text-2xl sm:text-3xl font-bold text-center mb-12 text-red-400">Testimonials</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Testimonial 1 -->
+                    <div class="bg-neutral-800 p-6 rounded-2xl shadow-lg border border-neutral-700">
+                        <p class="italic text-lg text-neutral-300">"Working with Dr. Freelancer was a game-changer for my business. The content writing was exceptional and perfectly captured my brand's voice. Highly recommend!"</p>
+                        <p class="font-semibold text-right mt-4 text-red-400">- Alex R.</p>
+                    </div>
+                    <!-- Testimonial 2 -->
+                    <div class="bg-neutral-800 p-6 rounded-2xl shadow-lg border border-neutral-700">
+                        <p class="italic text-lg text-neutral-300">"The graphic design work was top-notch. They brought my vision to life with creativity and professionalism. Couldn't be happier with the results."</p>
+                        <p class="font-semibold text-right mt-4 text-red-400">- Samantha P.</p>
+                    </div>
+                    <!-- Testimonial 3 -->
+                    <div class="bg-neutral-800 p-6 rounded-2xl shadow-lg border border-neutral-700">
+                        <p class="italic text-lg text-neutral-300">"Efficient, reliable, and a pleasure to work with. The project management skills were a lifesaver. I will definitely be a repeat client."</p>
+                        <p class="font-semibold text-right mt-4 text-red-400">- Michael B.</p>
+                    </div>
+                    <!-- New Testimonial 4 -->
+                    <div class="bg-neutral-800 p-6 rounded-2xl shadow-lg border border-neutral-700">
+                        <p class="italic text-lg text-neutral-300">"Dr. Freelancer's SEO writing helped our blog posts rank on the first page of Google. Their expertise is truly invaluable."</p>
+                        <p class="font-semibold text-right mt-4 text-red-400">- Jessica L.</p>
+                    </div>
+                    <!-- New Testimonial 5 -->
+                    <div class="bg-neutral-800 p-6 rounded-2xl shadow-lg border border-neutral-700">
+                        <p class="italic text-lg text-neutral-300">"As a small business owner, I was drowning in admin tasks. The virtual assistant service was a huge relief and helped me focus on growth."</p>
+                        <p class="font-semibold text-right mt-4 text-red-400">- Chris T.</p>
+                    </div>
+                    <!-- New Testimonial 6 -->
+                    <div class="bg-neutral-800 p-6 rounded-2xl shadow-lg border border-neutral-700">
+                        <p class="italic text-lg text-neutral-300">"The data entry was flawless and completed well ahead of schedule. A true professional who pays attention to every detail."</p>
+                        <p class="font-semibold text-right mt-4 text-red-400">- David K.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section-padding bg-neutral-900 rounded-t-3xl">
+            <div class="container">
+                <h2 class="text-2xl sm:text-3xl font-bold text-center mb-12 text-red-400">Contact Information</h2>
+                <div class="max-w-xl mx-auto">
+                    <div class="mb-8 p-6 bg-neutral-800 rounded-2xl border border-neutral-700">
+                        <h4 class="font-bold mb-4 text-red-300">Direct Contact</h4>
+                        <ul class="space-y-4 text-lg">
+                            <li><span class="font-semibold">Contact Person:</span> Minahil Qasim</li>
+                            <li><span class="font-semibold">Email:</span> <a href="mailto:minahilqasim073@gmail.com" class="text-red-400 hover:underline">minahilqasim073@gmail.com</a></li>
+                            <li><span class="font-semibold">Phone:</span> <a href="tel:+923134113030" class="text-red-400 hover:underline">+923134113030</a></li>
+                            <li><span class="font-semibold">Socials:</span> 
+                                <a href="#" class="text-3xl hover:opacity-80 transition-opacity ml-2">💼</a>
+                                <a href="#" class="text-3xl hover:opacity-80 transition-opacity ml-2">🐦</a>
+                                <a href="#" class="text-3xl hover:opacity-80 transition-opacity ml-2">🌐</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <p class="text-center mb-8 text-neutral-400">Ready to start a project or have a question? Fill out the form below and I'll get back to you as soon as possible.</p>
+                    <form id="contactForm" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-lg font-medium text-neutral-300 mb-2">Name</label>
+                            <input type="text" id="name" name="name" required class="input-field">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-lg font-medium text-neutral-300 mb-2">Email</label>
+                            <input type="email" id="email" name="email" required class="input-field">
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-lg font-medium text-neutral-300 mb-2">Subject</label>
+                            <input type="text" id="subject" name="subject" required class="input-field">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-lg font-medium text-neutral-300 mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" required class="input-field"></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary text-lg">Send Message</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-neutral-950 py-8 text-center text-sm text-neutral-500">
+        <div class="container">
+            <p>&copy; 2024 Dr. Freelancer. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Contact form submission handler
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // This is a placeholder, as no backend is connected.
+            // The form will now just reset without showing a modal.
+            this.reset();
+        });
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Hide mobile menu on link click
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
